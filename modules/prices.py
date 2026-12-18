@@ -1,4 +1,5 @@
 import yfinance as yf
+import streamlit as st
 
 
 def symbol_is_valid(symbol):
@@ -7,6 +8,9 @@ def symbol_is_valid(symbol):
         return not history.empty
     except Exception:
         return False
+
+
+@st.cache_data(ttl=300)
 def get_current_prices(symbols):
     result = {}
     for symbol in symbols:
