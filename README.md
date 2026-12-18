@@ -1,30 +1,22 @@
-# Stock Portfolio Tracker
+# 📈 Stock Portfolio Tracker
 
-## Project Overview
-A Python-based application to manage stock investments and track portfolio performance.
+A Python-based application to manage stock investments,
+track portfolio performance, and visualize financial data.
 
-## Objectives
-- Track stock investments.
-- Monitor stock prices.
-- Calculate profit and loss.
-- Visualise portfolio performance.
+## 🚀 Features
+- Portfolio management
+- Stock performance tracking
+- Interactive charts
+- Investment insights
 
-## Technologies
+## 🛠️ Technologies Used
 - Python
-- Pandas
-- NumPy
 - Streamlit
-- SQLite
-- YFinance
+- Pandas
 - Plotly
+- SQLite
 
-## Features
-- Add and remove stocks.
-- Track investment value.
-- Calculate profit and loss.
-- Display interactive charts.
-
-## Future Scope
-- Stock price alerts.
-- Dividend tracking.
-- Risk analysis.
+## 🔮 Future Scope
+- Stock price alerts
+- Dividend tracking
+- Risk analysis
