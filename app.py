@@ -17,16 +17,14 @@ import streamlit as st
 
 from modules import calculations, charts, database, prices
 
-# ---------------------------------------------------------------- page setup
+
 st.set_page_config(page_title="Stock Portfolio Tracker", page_icon="📈", layout="wide")
 st.title("📈 Stock Portfolio Tracker")
 
-# Streamlit reruns this whole script on every interaction,
-# so init_db() must be safe to call repeatedly (use CREATE TABLE IF NOT EXISTS).
 database.init_db()
 
 
-# ------------------------------------------------------------------- sidebar
+
 with st.sidebar:
     st.header("Add a trade")
 
@@ -74,12 +72,11 @@ trades = database.get_trades()
 
 if trades.empty:
     st.info("Your portfolio is empty. Add your first trade from the sidebar.")
-    st.stop()  # nothing below makes sense without data
+    st.stop()
 
-# Fetch live prices (prices.py should cache these, e.g. with st.cache_data(ttl=...))
+
 symbols = sorted(trades["symbol"].unique().tolist())
-current_prices = prices.get_current_prices(symbols)  # dict: {"AAPL": 190.5, ...}
-
+current_prices = prices.get_current_prices(symbols)  
 missing = [s for s in symbols if current_prices.get(s) is None]
 if missing:
     st.warning(f"Could not fetch live prices for: {', '.join(missing)}")
@@ -87,7 +84,7 @@ if missing:
 portfolio = calculations.build_portfolio(trades, current_prices)
 summary = calculations.portfolio_summary(portfolio)  # dict with the keys used below
 
-# ---- metric cards
+
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Total Invested", f"{summary['total_invested']:,.2f}")
 c2.metric("Current Value", f"{summary['current_value']:,.2f}")
@@ -107,7 +104,7 @@ tab_holdings, tab_charts, tab_history = st.tabs(["Holdings", "Charts", "Price hi
 
 with tab_holdings:
     st.subheader("Your holdings")
-    st.dataframe(portfolio, hide_index=True)
+    st.dataframe(portfolio.round(2), hide_index=True)
 
     st.subheader("All trades")
     st.dataframe(trades, hide_index=True)
