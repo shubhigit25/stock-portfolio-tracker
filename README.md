@@ -3,6 +3,9 @@
 A Python-based application to manage stock investments,
 track portfolio performance, and visualize financial data.
 
+🔗 **Live demo:** [https://stock-portfolio-tracker-jiya.streamlit.app/](https://stock-portfolio-tracker-jiya.streamlit.app/)
+
+> The demo is public and shared between visitors, and its data may reset when the server restarts. Please use sample trades only.
 
 ## 📸 Screenshots
 
