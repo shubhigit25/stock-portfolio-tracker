@@ -15,7 +15,7 @@ from datetime import date
 
 import streamlit as st
 
-from modules import calculations, charts, database, prices
+from modules import analytics, calculations, charts, database, prices
 
 
 st.set_page_config(page_title="Stock Portfolio Tracker", page_icon="📈", layout="wide")
@@ -99,9 +99,9 @@ if st.button("🔄 Refresh prices"):
     st.cache_data.clear()
     st.rerun()
 
-# ---- tabs
-tab_holdings, tab_charts, tab_history = st.tabs(["Holdings", "Charts", "Price history"])
-
+tab_holdings, tab_charts, tab_history, tab_analytics = st.tabs(
+    ["Holdings", "Charts", "Price history", "Analytics"]
+)
 with tab_holdings:
     st.subheader("Your holdings")
     st.dataframe(portfolio.round(2), hide_index=True)
@@ -119,3 +119,13 @@ with tab_charts:
 with tab_history:
     chosen = st.selectbox("Choose a stock", symbols)
     st.plotly_chart(charts.price_history_chart(chosen))
+with tab_analytics:
+    st.subheader("Risk: annual volatility (last 1 year)")
+    rows = []
+    for s in symbols:
+        vol = analytics.annual_volatility(s)
+        rows.append(
+            {"symbol": s, "annual_volatility_%": None if vol is None else round(vol * 100, 2)}
+        )
+    st.dataframe(rows, hide_index=True)
+    st.caption("Higher volatility means bigger price swings, so more risk.")
