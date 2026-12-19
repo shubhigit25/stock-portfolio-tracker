@@ -1,7 +1,9 @@
 import numpy as np
+import streamlit as st
 import yfinance as yf
 
 
+@st.cache_data(ttl=3600)
 def annual_volatility(symbol, period="1y"):
     try:
         history = yf.Ticker(symbol).history(period=period)
